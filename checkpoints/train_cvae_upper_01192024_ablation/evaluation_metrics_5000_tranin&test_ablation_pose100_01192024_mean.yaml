@@ -1,0 +1,169 @@
+feats:
+  accuracy_gen_test:
+  - '0.516224'
+  - '0.483776'
+  - '0.513274'
+  - '0.510324'
+  - '0.530973'
+  accuracy_gen_test_mean: 0.5109142
+  accuracy_gen_train:
+  - '0.5275'
+  - '0.495833'
+  - '0.5225'
+  - '0.5125'
+  - '0.514167'
+  accuracy_gen_train_mean: 0.5145000000000001
+  accuracy_gt_test:
+  - '0.817109'
+  - '0.820059'
+  - '0.820059'
+  - '0.817109'
+  - '0.814159'
+  accuracy_gt_test_mean: 0.817699
+  accuracy_gt_train:
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  accuracy_gt_train_mean: 1.0
+  accuracy_recons_test:
+  - '0.914454'
+  - '0.896755'
+  - '0.911504'
+  - '0.908555'
+  - '0.899705'
+  accuracy_recons_test_mean: 0.9061945999999999
+  accuracy_recons_train:
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  - '1.0'
+  accuracy_recons_train_mean: 1.0
+  diversity_gen_test:
+  - '25.5498'
+  - '25.0191'
+  - '25.6402'
+  - '25.5642'
+  - '25.1915'
+  diversity_gen_test_mean: 25.392960000000002
+  diversity_gen_train:
+  - '25.6918'
+  - '25.8251'
+  - '25.3514'
+  - '25.9856'
+  - '25.8082'
+  diversity_gen_train_mean: 25.73242
+  diversity_gt_test:
+  - '30.1913'
+  - '30.6751'
+  - '31.1682'
+  - '30.1378'
+  - '30.8248'
+  diversity_gt_test_mean: 30.599439999999998
+  diversity_gt_train:
+  - '34.6579'
+  - '34.7611'
+  - '34.6058'
+  - '34.4794'
+  - '34.3186'
+  diversity_gt_train_mean: 34.56456
+  diversity_recons_test:
+  - '30.8836'
+  - '31.7356'
+  - '31.101'
+  - '31.1963'
+  - '31.8623'
+  diversity_recons_test_mean: 31.355760000000004
+  diversity_recons_train:
+  - '33.8851'
+  - '33.1508'
+  - '33.7116'
+  - '33.5833'
+  - '33.4967'
+  diversity_recons_train_mean: 33.5655
+  fid_gen_test:
+  - '98.5831'
+  - '102.417'
+  - '101.004'
+  - '101.671'
+  - '97.0595'
+  fid_gen_test_mean: 100.14692
+  fid_gen_train:
+  - '127.955'
+  - '128.454'
+  - '127.113'
+  - '128.513'
+  - '122.111'
+  fid_gen_train_mean: 126.82919999999999
+  fid_gt_test:
+  - '-5.68434e-12'
+  - '-7.48059e-11'
+  - '1.65983e-11'
+  - '1.09139e-11'
+  - '-3.11502e-11'
+  fid_gt_test_mean: -1.6825647999999997e-11
+  fid_gt_train:
+  - '5.22959e-12'
+  - '-1.11413e-11'
+  - '-5.91172e-12'
+  - '4.77485e-12'
+  - '-9.09495e-13'
+  fid_gt_train_mean: -1.5916150000000002e-12
+  fid_recons_test:
+  - '29.0568'
+  - '29.2732'
+  - '29.1791'
+  - '29.1604'
+  - '29.2493'
+  fid_recons_test_mean: 29.183759999999996
+  fid_recons_train:
+  - '3.3955'
+  - '3.39242'
+  - '3.42752'
+  - '3.39148'
+  - '3.36643'
+  fid_recons_train_mean: 3.39467
+  multimodality_gen_test:
+  - '11.9455'
+  - '12.0729'
+  - '11.5898'
+  - '11.5669'
+  - '11.5019'
+  multimodality_gen_test_mean: 11.7354
+  multimodality_gen_train:
+  - '16.8801'
+  - '16.4759'
+  - '16.3695'
+  - '16.2947'
+  - '16.4773'
+  multimodality_gen_train_mean: 16.499499999999998
+  multimodality_gt_test:
+  - '12.4672'
+  - '12.8771'
+  - '11.9385'
+  - '11.9604'
+  - '12.1996'
+  multimodality_gt_test_mean: 12.28856
+  multimodality_gt_train:
+  - '13.3793'
+  - '13.2324'
+  - '13.3389'
+  - '13.2789'
+  - '13.0487'
+  multimodality_gt_train_mean: 13.25564
+  multimodality_recons_test:
+  - '9.90063'
+  - '10.5303'
+  - '10.3919'
+  - '10.2057'
+  - '10.2152'
+  multimodality_recons_test_mean: 10.248746
+  multimodality_recons_train:
+  - '13.9184'
+  - '13.6331'
+  - '13.9747'
+  - '13.8293'
+  - '13.6595'
+  multimodality_recons_train_mean: 13.803

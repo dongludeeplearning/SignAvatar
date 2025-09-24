@@ -1,0 +1,243 @@
+# =============================================================================
+# SignAvatar Project - Git Ignore Configuration
+# =============================================================================
+# This file excludes large files and unnecessary files from version control
+# to keep the repository size manageable for GitHub releases.
+
+# =============================================================================
+# LARGE MODEL FILES - Use Git LFS or separate download
+# =============================================================================
+# SMPLX body model files (500MB+ each) - too large for GitHub
+models/smplx/*.pkl
+models/smplx/*.npz
+models/smplx/*.zip
+
+# =============================================================================
+# MODEL CHECKPOINTS - Use Git LFS or separate download
+# =============================================================================
+# Trained model weights (60-70MB each) - provide download links in README
+checkpoints/**/*.pth.tar
+checkpoints/**/*.pkl
+
+# =============================================================================
+# DATASET FILES - Use Git LFS or separate download
+# =============================================================================
+# WLASL dataset files - provide download instructions in README
+dataset/data/word_pkl_103/**/*.pkl
+# dataset/data/WLASL_v0.3.json  # Allow upload - only 12MB, important for project
+
+# =============================================================================
+# GENERATED OUTPUT FILES
+# =============================================================================
+# Generated pose sequences and mesh data - not needed in repository
+blender_app/data_format/**/*.pkl
+
+
+# =============================================================================
+# PYTHON CACHE AND BYTECODE
+# =============================================================================
+# Python compiled bytecode and cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# =============================================================================
+# PYTHON PACKAGING AND DISTRIBUTION
+# =============================================================================
+# Python build artifacts and distribution files
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# =============================================================================
+# TESTING AND COVERAGE
+# =============================================================================
+# Test coverage reports and testing artifacts
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# =============================================================================
+# PYTHON ENVIRONMENT MANAGEMENT
+# =============================================================================
+# Python version management
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# =============================================================================
+# TASK QUEUES AND BACKGROUND JOBS
+# =============================================================================
+# Celery task queue files
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# =============================================================================
+# VIRTUAL ENVIRONMENTS AND ENVIRONMENT VARIABLES
+# =============================================================================
+# Python virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# =============================================================================
+# IDE AND EDITOR FILES
+# =============================================================================
+# Spyder project files
+.spyderproject
+.spyproject
+
+# Rope project files
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy type checker
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# VS Code and other IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# OPERATING SYSTEM FILES
+# =============================================================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+ehthumbs.db
+Thumbs.db
+
+# =============================================================================
+# LOGS AND TEMPORARY FILES
+# =============================================================================
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# =============================================================================
+# PROJECT OUTPUT DIRECTORIES
+# =============================================================================
+# Visualization and output directories
+output_vis/
+outputs/
+results/
+
+# =============================================================================
+# MACHINE LEARNING SPECIFIC
+# =============================================================================
+# Training logs and experiment tracking
+tensorboard_logs/
+wandb/
+
+# Model weights and checkpoints (general)
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.pb
+
+# =============================================================================
+# DATA FILES (GENERAL)
+# =============================================================================
+# Common data file formats - exclude unless specifically needed
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.hdf5
+*.h5
+*.mat
+
+# =============================================================================
+# MEDIA FILES
+# =============================================================================
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+*.flv
+
+# Image files (exclude if not needed for documentation)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.svg
+
+# =============================================================================
+# ARCHIVE FILES
+# =============================================================================
+# Compressed archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# =============================================================================
+# CUSTOM LARGE FILE MARKERS
+# =============================================================================
+# Files marked as large
+*.large
+*.big
