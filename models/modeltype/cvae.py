@@ -38,14 +38,10 @@ class CVAE(CAE):
             else :
                 mask_ratio=0.6
         else:
-            mask_ratio= 0  # for evaluation
-
-        # mask_ratio= 0  # only for ablation study
-
-        
-        if self.outputxyz:  # use vertices , then compute smplx vertices 
-            batch["x_mesh"], batch["x_joint3d"] = self.rot2xyz(batch["x"], batch["mask"])   # batch(x) size is torch.Size([20, 53, 6, 60])
-        elif self.pose_rep == "xyz":
+            mask_ratio= 0  # only for ablation study
+       
+        if self.outputxyz:  
+            batch["x_mesh"], batch["x_joint3d"] = self.rot2xyz(batch["x"], batch["mask"])   
             batch["x_xyz"] = batch["x"]
 
 

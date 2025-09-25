@@ -8,10 +8,10 @@ from utils.tensors import collate
 from utils.get_model_and_data import get_model_and_data
 
 from parser.recognition import training_parser
-import utils.fixseed  # noqa
+import utils.fixseed  
 from train.trainer import train
 from utils.tensors import collate
-import utils.fixseed  # noqa
+import utils.fixseed 
 from functools import partial
 from pdb import set_trace as st
 

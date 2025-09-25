@@ -20,7 +20,7 @@ class Condition:
         self.multail = [x.lower() for x in (multail if multail is not None else [])]
 
 
-# Get list of all files (including files in subdir) given one path and searching conditions
+# Get list of all files (including files in sub-dir) given one path and searching conditions
 def search_files_with_condition(cond, path):
     file_list = []
 

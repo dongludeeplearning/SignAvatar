@@ -21,7 +21,7 @@ class Dataset(torch.utils.data.Dataset):
         self.sampling_step = sampling_step
         self.split = split
         self.pose_rep = pose_rep
-        self.translation = False  # make it false for new dataset version 
+        self.translation = False 
         self.glob = glob
         self.max_len = max_len
         self.min_len = min_len
@@ -31,8 +31,6 @@ class Dataset(torch.utils.data.Dataset):
             raise ValueError(f"{self.split} is not a valid split")
 
         super().__init__()
-
-        # to remove shuffling
         self._original_train = None
         self._original_test = None
 
@@ -75,21 +73,21 @@ class Dataset(torch.utils.data.Dataset):
             data_index = self._test[index]
 
         inp, target, classname = self._get_item_data_index(data_index)
-        return inp, target , classname   # torch.Size([54, 6, 60]), 1
+        return inp, target , classname   
 
     def _load(self, ind, frame_ix):
         ## load pose data
         pose_rep = self.pose_rep   # rot6d
         
-        if pose_rep != "smplx3d" : # no need translation
-            if pose_rep == "xyz" or self.translation:    # if translation get ret_tr   here, joints3D is regressed from vertices
+        if pose_rep != "smplx3d" : 
+            if pose_rep == "xyz" or self.translation:    
                 if getattr(self, "_load_joints3D", None) is not None:
                     # Locate the root joint of initial pose at origin
                     joints3D = self._load_joints3D(ind, frame_ix)
                     joints3D = joints3D - joints3D[0, 0, :]
-                    ret = to_torch(joints3D)     #torch.Size([60, 18, 3])  // torch.Size([60, 144, 3])
+                    ret = to_torch(joints3D)     
                     if self.translation:
-                        ret_tr = ret[:, 0, :]   # torch.Size([60, 3]) // torch.Size([60, 3])
+                        ret_tr = ret[:, 0, :]  
                 else:
                     if pose_rep == "xyz":
                         raise ValueError("This representation is not possible.")
@@ -102,10 +100,10 @@ class Dataset(torch.utils.data.Dataset):
             if getattr(self, "_load_rotvec", None) is None:
                 raise ValueError("This representation is not possible.")
             else:
-                pose = self._load_rotvec(ind, frame_ix)    #pose.shape (60, 24, 3)  // (60, 53, 3, 3) // h4w (60, 53, 3)
-                if not self.glob:  # self.glob == True
+                pose = self._load_rotvec(ind, frame_ix)    
+                if not self.glob:  
                     pose = pose[:, 1:, :]  
-                pose = to_torch(pose)  # torch.Size([60, 24, 3])// torch.Size([60, 53, 3, 3])
+                pose = to_torch(pose)  
                 if pose_rep == "rotvec":
                     ret = pose
                 elif pose_rep == "rotmat":
@@ -113,21 +111,21 @@ class Dataset(torch.utils.data.Dataset):
                 elif pose_rep == "rotquat":
                     ret = geometry.axis_angle_to_quaternion(pose)
                 elif pose_rep == "rot6d":
-                    ret = geometry.matrix_to_rotation_6d(geometry.axis_angle_to_matrix(pose))   # ret shape torch.Size([60, 24, 6])
+                    ret = geometry.matrix_to_rotation_6d(geometry.axis_angle_to_matrix(pose))  
                 elif pose_rep == "smplx6d":
-                    ret = geometry.matrix_to_rotation_6d(pose)  #from (*, 3, 3) to (*, 6) #  ret -- torch.Size([60, 53, 6])
+                    ret = geometry.matrix_to_rotation_6d(pose) 
                 elif pose_rep == "smplx3d" :
-                    ret = geometry.matrix_to_rotation_6d(geometry.axis_angle_to_matrix(pose))   #ret -- torch.Size([60, 53, 6])
+                    ret = geometry.matrix_to_rotation_6d(geometry.axis_angle_to_matrix(pose))  
         
         if pose_rep != "xyz" and self.translation:
-            padded_tr = torch.zeros((ret.shape[0], ret.shape[2]), dtype=ret.dtype) # padded_tr  torch.Size([60, 6])
+            padded_tr = torch.zeros((ret.shape[0], ret.shape[2]), dtype=ret.dtype) 
             padded_tr[:, :3] = ret_tr
-            ret = torch.cat((ret, padded_tr[:, None]), 1)   #torch.Size([60, 25, 6])  //torch.Size([60, 54, 6]) last dim is translation
-        ret = ret.permute(1, 2, 0).contiguous()  #torch.Size([25, 6, 60])  //torch.Size([54, 6, 60])//  torch.Size([53, 6, 60])
+            ret = torch.cat((ret, padded_tr[:, None]), 1)   
+        ret = ret.permute(1, 2, 0).contiguous()  
         
         return ret.float()   
 
-    #add CLIP 
+    #CLIP embeding
     def get_sign_clip_embeds(self, device, prompts: Optional[List] = None):
         if prompts is not None:
             for prompt in prompts:
@@ -175,15 +173,13 @@ class Dataset(torch.utils.data.Dataset):
                 num_frames = self.num_frames if self.num_frames != -1 else self.max_len
 
             if num_frames > nframes:
-                fair = False  # True
+                fair = False 
                 if fair:
-                    # distills redundancy everywhere
                     choices = np.random.choice(range(nframes),
                                                num_frames,
                                                replace=True)
                     frame_ix = sorted(choices)
                 else:
-                    # adding the last frame until done
                     ntoadd = max(0, num_frames - nframes)
                     lastframe = nframes - 1
                     padding = lastframe * np.ones(ntoadd, dtype=int)
@@ -218,9 +214,9 @@ class Dataset(torch.utils.data.Dataset):
         inp, target = self.get_pose_data(data_index, frame_ix) 
         sign_text=self._label_to_action[str(target)] if self._label_to_action is not None else None
 
-        return inp, target, sign_text  #torch.Size([54, 6, 60]) ; target 0
+        return inp, target, sign_text 
 
-    def get_label_sample(self, label, n=1, return_labels=False, return_index=False):    # use during generation
+    def get_label_sample(self, label, n=1, return_labels=False, return_index=False):    
         if self.split == 'train':
             index = self._train
         else:
@@ -250,7 +246,6 @@ class Dataset(torch.utils.data.Dataset):
 
     def get_label_sample_batch(self, labels): 
         # for generation
-        # train_prompt = ["the sign language of {}"]
         train_prompt = None
         device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         sign_embeds = self.get_sign_clip_embeds(prompts=train_prompt, device=device)
@@ -323,10 +318,10 @@ class Dataset(torch.utils.data.Dataset):
 
     def update_parameters(self, parameters):
         
-        self.njoints, self.nfeats, _ = self[0][0].shape #torch.Size([54, 6, 60])  // torch.Size([53, 6, 60])
+        self.njoints, self.nfeats, _ = self[0][0].shape 
 
         parameters["num_classes"] = self.num_classes  
-        parameters["nfeats"] = self.nfeats          #6 
+        parameters["nfeats"] = self.nfeats          
         parameters["njoints"] = self.njoints 
 
     def shuffle(self):

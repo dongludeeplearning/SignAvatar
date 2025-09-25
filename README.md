@@ -12,108 +12,63 @@ This repository contains the **official implementation** of the above paper.
 
 ```
 SignAvatar/
-├── blender_app/                    # Blender integration and visualization
-│   ├── data_format/               # Generated data formats (excluded from Git)              
-│   ├── blender_format.py          # Blender data format utilities
-│   ├── BlenderSignAverateFrontView.py
-│   └── BlenderSignAverateSideView.py
-├── checkpoints/                    # Model checkpoints (need to download)
-│   ├── STGCN_01192024_pose_100/   # STGCN model checkpoints
-│   ├── train_cvae_upper_01192024/ # CVAE model checkpoints
-│   ├── train_cvae_upper_01192024_ablation/
-├── dataset/                        # Dataset handling and processing
-│   ├── data/                      # Dataset files (excluded from Git)
-│   │   ├── word_pkl_103/          # Processed pose data
+├── blender_app/                    # Blender visualization code
+├── checkpoints/                    # Model checkpoints - Download separately
+├── dataset/                 
+│   ├── data/                      # Dataset files - Download separately
+│   │   ├── ASL3DWord/         
 │   │   │   ├── test/
 │   │   │   └── train/
 │   │   ├── word_projection/       # Word projection mappings
 │   │   └── WLASL_v0.3.json       
 │   ├── dataset.py                 # Dataset classes and utilities
-│   ├── get_dataset.py
-│   └── WLASL.py                   # WLASL dataset specific handling
+│   ├── ......
 ├── evaluate/                       # Model evaluation and metrics
-│   ├── stgcn/                     # STGCN evaluation tools
-│   │   ├── accuracy.py
-│   │   ├── diversity.py
-│   │   ├── evaluate.py
-│   │   └── fid.py
-│   ├── evaluate_cvae.py
-│   ├── stgcn_eval.py
-│   └── tools.py
 ├── generate/                       # Sequence generation scripts
-├── models/                         # Model architectures and implementations
+├── models/                         # Model architectures
 │   ├── architectures/            
-│   ├── modeltype/                 # Model type definitions
-│   │   ├── cae.py                 # Conditional AutoEncoder
-│   │   └── cvae.py                # Conditional Variational AutoEncoder
-│   ├── smplx/                     # SMPLX body model (excluded from Git)
-│   │   ├── SMPLX_MALE.pkl         # 520MB - Download separately
-│   │   ├── SMPLX_FEMALE.pkl       # 520MB - Download separately
-│   │   ├── SMPLX_NEUTRAL.pkl      # 519MB - Download separately
-│   │   └── *.npz files            # 104MB each - Download separately
-│   ├── tools/                     # Model utilities
-│   ├── get_model.py
-│   ├── rotation2xyz.py
-│   └── smpl.py                    # SMPL body model utilities
-├── parser/                         # Command line argument parsing
-├── recognition/                    # Sign language recognition models
-│   ├── models/
-│   ├── compute_accuracy.py
-│   └── get_model.py
-├── train/                          # Training scripts and utilities
-│   ├── train_cvae.py              # CVAE training
-│   ├── trainer.py                 # Training utilities
-│   └── train_stgcn.py             # STGCN training
-├── utils/                          # General utilities
-├── visualize/                      # Visualization tools
-
-├── config.py                       # Configuration settings
-├── environment.yaml               # Conda environment specification
-├── run_evaluate_cvae.sh           # CVAE evaluation script
-├── run_generation.sh              # Generation script
-├── run_train_cvae.sh              # CVAE training script
-└── run_train_stgcn.sh             # STGCN training script
+│   ├── modeltype/                 
+│   ├── smplx/                     # SMPLX body - Download separately
+│   │   ├── SMPLX_NEUTRAL.npz     
+│   │   └── kin_pose53_smplx.pkl   
+│   ├── ......
+......
 ```
 
 
-## 📥 Required Downloads
+## 📥 Request Dataset
 
-### 1. SMPLX Models (Required - ~1.5GB total)
+### 1. ASL3DWord Dataset
 ```bash
-# Download SMPLX body models for mesh generation
-mkdir -p models/smplx
-# Download from: https://smpl-x.is.tue.mpg.de/
-# Required files:
-# - SMPLX_MALE.pkl (520MB)
-# - SMPLX_FEMALE.pkl (520MB)  
-# - SMPLX_NEUTRAL.pkl (519MB)
-# - SMPLX_*.npz files (104MB each)
+mkdir -p dataset/data/ASL3DWord
+
+To request access to the ASL3DWord dataset, please send your request via email: ludong@buffalo.edu
+
+When sending your request, kindly include the following information:
+- Name
+- Institution / Organization
+- Research Purpose
+- Which resource are you requesting (Dataset / Checkpoints / Both)
+- Statement of Agreement: I confirm that this resource will be used for research and educational purposes only.
 ```
 
-### 2. Pre-trained Model Checkpoints
+### 2. SMPLX Models 
 ```bash
-# Download pre-trained model weights
-mkdir -p checkpoints/
-# Available checkpoints:
-# - train_cvae_upper_2025/checkpoint_0000.pth.tar (69MB)
-# - train_cvae_upper_01192024/checkpoint_5000.pth.tar (69MB)
-# - STGCN_01192024_pose_100/checkpoint_0500.pth.tar (13MB)
+Required files:
+ - SMPLX_NEUTRAL.npz files 
+ - kin_pose53_smplx.pkl 
+
+# Download SMPLX_NEUTRAL from: https://smpl-x.is.tue.mpg.de/
+# Download kin_pose53_smplx.pkl from previous link
 ```
 
-### 3. WLASL Dataset
-```bash
-# WLASL_v0.3.json (12MB) is included in the repository
-# Only need to download processed pose data:
-mkdir -p dataset/data/word_pkl_103
-# Download processed pose data files
-```
 
 ## 🚀 Quick Start
 
 ### Installation
 ```bash
 # 1. Clone the repository
-git clone <repository-url>
+git clone https://github.com/dongludeeplearning/SignAvatar.git
 cd SignAvatar
 
 # 2. Create conda environment

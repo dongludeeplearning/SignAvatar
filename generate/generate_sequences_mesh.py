@@ -68,8 +68,7 @@ def generate_actions(beta, model, dataset, epoch, params, folder, num_frames=60,
 
     model.eval()
     with torch.no_grad():
-        if not onlygen:      #onlygen=false
-            # Get xyz for the real ones
+        if not onlygen:     
             visualization["output_mesh"], visualization["out_joint3d"] = model.rot2xyz(visualization["output"],
                                                         visualization["mask"],
                                                         vertstrans=vertstrans,
@@ -140,11 +139,10 @@ def main():
     state_dict = torch.load(checkpointpath, map_location=parameters["device"])
     model.load_state_dict(state_dict)
 
-    from utils.fixseed import fixseed  # noqa
-    for seed in [1]:  # [0, 1, 2]:
+    from utils.fixseed import fixseed  
+    for seed in [1]:  
         fixseed(seed)
-
-        # visualize_params
+        
         onlygen = False   
         vertstrans = False
         inter = True and onlygen

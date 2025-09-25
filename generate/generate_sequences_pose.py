@@ -25,17 +25,12 @@ def generate_actions(beta, model, dataset, epoch, params, folder, num_frames=60,
                      durationexp=False, vertstrans=True, onlygen=False,  nspa=10, inter=False, writer=None):
     """ Generate & viz samples """
 
-    # save pose version 
     pose= True
     # visualize with joints3D
     model.outputxyz = True
-   
     model.param2xyz["jointstype"] = "vertices"
-
     print(f"Visualization of the epoch {epoch}")
-
     fact = params["fact_latent"]
-    # import pdb; pdb.set_trace()
 
     num_classes = 10 # 103
     classes = torch.arange(num_classes)
@@ -55,9 +50,6 @@ def generate_actions(beta, model, dataset, epoch, params, folder, num_frames=60,
     if not onlygen:
         # extract the real samples
         real_samples, upper_samples, mask_real, signtext, real_lengths = dataset.get_label_sample_batch(classes.numpy())
-        # signtext shape torch.Size([5, 512])
-
-
 
         # Visualizaion of real samples
         visualization = {"x": real_samples.to(model.device),
@@ -79,21 +71,17 @@ def generate_actions(beta, model, dataset, epoch, params, folder, num_frames=60,
    
     model.eval()
     with torch.no_grad():
-        if not onlygen:      #onlygen=false
-            # Get xyz for the real ones
-            
+        if not onlygen:                
             visualization["output_mesh"], visualization["out_joint3d"] = model.rot2xyz(visualization["output"],
                                                         visualization["mask"],
                                                         vertstrans=vertstrans,
                                                         beta=beta)
       
-            reconstruction = model(reconstruction)  # update reconstruction dicts
+            reconstruction = model(reconstruction) 
 
             noise_same_action = "random"
             noise_diff_action = "random"
 
-            # Generate the new data
-            # import pdb ;pdb.set_trace()
             generation = model.generate(classes, gendurations, nspa=nspa,
                                         noise_same_action=noise_same_action,
                                         noise_diff_action=noise_diff_action,

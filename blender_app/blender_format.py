@@ -1,8 +1,7 @@
 '''
 This code is used to change the generated PKL file to seperate blender format;
 Author : Lu Dong
-Date : 2023-11-20
-Copyright (c) 2023 by Lu Dong <ludong@buffalo.edu>, All Rights Reserved
+Copyright (c) 2024 by Lu Dong <ludong@buffalo.edu>, All Rights Reserved
 '''
 import numpy as np
 import sys
@@ -63,9 +62,7 @@ def pkl_h4w2agora(pose_data):
     agora_dict["jaw_pose"] = pose_data[52, :]
 
     for key, value in agora_dict:
-        #.reshape(1, -1)
         tmp_value = torch.from_numpy(value)
-        #aa_value = bat
     return agora_dict
 
 
