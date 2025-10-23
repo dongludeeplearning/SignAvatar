@@ -8,7 +8,7 @@
 # LARGE MODEL FILES - Use Git LFS or separate download
 # =============================================================================
 # SMPLX body model files (500MB+ each) - too large for GitHub
-models/smplx/*.pkl
+
 models/smplx/*.npz
 models/smplx/*.zip
 
@@ -24,6 +24,7 @@ checkpoints/**/*.pkl
 # =============================================================================
 # WLASL dataset files - provide download instructions in README
 dataset/data/word_pkl_103/**/*.pkl
+dataset/data/ASL3DWord/**/*.pkl
 # dataset/data/WLASL_v0.3.json  # Allow upload - only 12MB, important for project
 
 # =============================================================================
@@ -198,7 +199,7 @@ wandb/
 # DATA FILES (GENERAL)
 # =============================================================================
 # Common data file formats - exclude unless specifically needed
-*.pkl
+
 *.pickle
 *.npz
 *.npy
